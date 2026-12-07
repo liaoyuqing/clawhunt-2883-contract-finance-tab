@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import App from "../src/App";
 import { SummaryCards } from "../src/components/finance/SummaryCards";
@@ -28,9 +28,17 @@ function expectedFromRows(rows: Installment[]) {
   };
 }
 
-async function waitForSummary(testId: string): Promise<string> {
-  const node = await screen.findByTestId(testId);
-  return node.textContent ?? "";
+/**
+ * 卡片在请求未回来时也会渲染「加载中」占位，因此不能以「元素存在」判定数据就绪。
+ * 这里等到该卡片文本真正等于期望值再返回；超时由 waitFor 报出最后一次实际文本。
+ */
+async function expectSummary(testId: string, expected: string): Promise<void> {
+  await waitFor(
+    () => {
+      expect(screen.getByTestId(testId).textContent).toBe(expected);
+    },
+    { timeout: 5000 },
+  );
 }
 
 describe("AC1 汇总卡六项与 mock 数据的计算结果一致", () => {
@@ -49,12 +57,12 @@ describe("AC1 汇总卡六项与 mock 数据的计算结果一致", () => {
       invoiced_fen: 42_000_000,
     });
 
-    expect(await waitForSummary("summary-total_fen")).toBe(yuan(expected.total_fen));
-    expect(await waitForSummary("summary-received_fen")).toBe(yuan(expected.received_fen));
-    expect(await waitForSummary("summary-outstanding_fen")).toBe(yuan(expected.outstanding_fen));
-    expect(await waitForSummary("summary-overdue_fen")).toBe(yuan(expected.overdue_fen));
-    expect(await waitForSummary("summary-max_overdue_days")).toBe(String(expected.max_overdue_days) + " 天");
-    expect(await waitForSummary("summary-invoiced_fen")).toBe(yuan(expected.invoiced_fen));
+    await expectSummary("summary-total_fen", yuan(expected.total_fen));
+    await expectSummary("summary-received_fen", yuan(expected.received_fen));
+    await expectSummary("summary-outstanding_fen", yuan(expected.outstanding_fen));
+    await expectSummary("summary-overdue_fen", yuan(expected.overdue_fen));
+    await expectSummary("summary-max_overdue_days", String(expected.max_overdue_days) + " 天");
+    await expectSummary("summary-invoiced_fen", yuan(expected.invoiced_fen));
     expect(yuan(78_800_000)).toBe("¥788,000.00");
   });
 
@@ -72,12 +80,12 @@ describe("AC1 汇总卡六项与 mock 数据的计算结果一致", () => {
       max_overdue_days: 0,
       invoiced_fen: 25_000_000,
     });
-    expect(await waitForSummary("summary-total_fen")).toBe("¥650,000.00");
-    expect(await waitForSummary("summary-received_fen")).toBe("¥450,000.00");
-    expect(await waitForSummary("summary-outstanding_fen")).toBe("¥200,000.00");
-    expect(await waitForSummary("summary-overdue_fen")).toBe("¥0.00");
-    expect(await waitForSummary("summary-max_overdue_days")).toBe("—");
-    expect(await waitForSummary("summary-invoiced_fen")).toBe("¥250,000.00");
+    await expectSummary("summary-total_fen", "¥650,000.00");
+    await expectSummary("summary-received_fen", "¥450,000.00");
+    await expectSummary("summary-outstanding_fen", "¥200,000.00");
+    await expectSummary("summary-overdue_fen", "¥0.00");
+    await expectSummary("summary-max_overdue_days", "—");
+    await expectSummary("summary-invoiced_fen", "¥250,000.00");
   });
 
   it("已开票为 0 时显示 ¥0.00 而不是空白", () => {
