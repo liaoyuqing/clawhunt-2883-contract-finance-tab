@@ -1,0 +1,218 @@
+:root {
+  --page-bg: #f2f3f5;
+  --card-bg: #ffffff;
+  --border: #e7e9eb;
+  --text: #1f2329;
+  --text-secondary: #646a73;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+}
+
+.app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 24px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.app-topbar__brand { font-size: 16px; font-weight: 600; }
+
+.app-topbar__picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.app-main { padding: 16px 24px 48px; }
+
+.contract-page { max-width: 1440px; margin: 0 auto; }
+
+.page-header { margin-bottom: 8px; }
+
+.page-header__crumb { color: var(--text-secondary); font-size: 12px; }
+
+.page-header__title { margin: 6px 0 4px; font-size: 20px; font-weight: 600; }
+
+.page-header__meta { color: var(--text-secondary); font-size: 13px; }
+
+.tab-stub-note {
+  padding: 32px;
+  background: var(--card-bg);
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+
+.finance-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.finance-toolbar__field { display: flex; align-items: center; gap: 8px; }
+
+.finance-toolbar__label { color: var(--text-secondary); font-size: 13px; }
+
+.finance-notice,
+.finance-version-banner { margin-bottom: 12px; }
+
+.finance-summary {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.finance-summary__card {
+  padding: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.finance-summary__label { color: var(--text-secondary); font-size: 13px; margin-bottom: 8px; }
+
+.finance-summary__value {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  word-break: break-all;
+}
+
+.finance-summary__value.is-danger { color: var(--danger); }
+
+.finance-summary__error {
+  grid-column: 1 / -1;
+  padding: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--danger);
+}
+
+@media (max-width: 1280px) {
+  .finance-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.finance-table {
+  background: var(--card-bg);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.invoice-status { color: var(--text-secondary); }
+
+.invoice-status.is-issued { color: #059669; font-weight: 500; }
+
+.finance-due--overdue { color: var(--danger); font-size: 12px; margin-top: 2px; }
+
+/* 逾期行：浅红底 + 左侧 3px 红边，行结构不变，只加 class。 */
+.finance-table .t-table__body tr.finance-row--overdue > td {
+  background: var(--danger-bg) !important;
+}
+
+.finance-table .t-table__body tr.finance-row--overdue > td:first-child {
+  box-shadow: inset 3px 0 0 var(--danger);
+}
+
+.finance-table-error { padding: 16px; color: var(--danger); }
+
+.finance-table-empty { padding: 16px; color: var(--text-secondary); }
+
+.invoice-actions { display: inline-flex; gap: 4px; }
+
+.invoice-actions .t-button.t-is-disabled {
+  color: #c0c4cc !important;
+  cursor: not-allowed;
+}
+
+.payments-panel {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.payments-panel__head { display: flex; align-items: center; justify-content: space-between; }
+
+.payments-panel__head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+
+.payments-panel__empty,
+.payments-panel__error { padding: 12px 0; color: var(--text-secondary); }
+
+.payments-panel__error { color: var(--danger); }
+
+.payments-table { width: 100%; margin-top: 12px; border-collapse: collapse; }
+
+.payments-table th,
+.payments-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 13px;
+}
+
+.payments-table th { color: var(--text-secondary); font-weight: 500; background: #fafafa; }
+
+.payments-table .is-amount { text-align: right; font-variant-numeric: tabular-nums; }
+
+.no-permission {
+  max-width: 720px;
+  margin: 64px auto;
+  padding: 48px 32px;
+  text-align: center;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.no-permission__code { font-size: 48px; font-weight: 700; color: #c9cdd4; line-height: 1; }
+
+.no-permission__title { margin: 16px 0 8px; font-size: 20px; }
+
+.no-permission__desc { margin: 0 0 24px; color: var(--text-secondary); }
+
+.page-loading,
+.page-error {
+  max-width: 720px;
+  margin: 96px auto;
+  padding: 32px;
+  text-align: center;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
