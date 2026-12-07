@@ -46,7 +46,7 @@ describe("AC1 汇总卡六项与 mock 数据的计算结果一致", () => {
       outstanding_fen: 34_800_000,
       overdue_fen: 16_800_000,
       max_overdue_days: 53,
-      invoiced_fen: 36_000_000,
+      invoiced_fen: 42_000_000,
     });
 
     expect(await waitForSummary("summary-total_fen")).toBe(yuan(expected.total_fen));
@@ -58,16 +58,26 @@ describe("AC1 汇总卡六项与 mock 数据的计算结果一致", () => {
     expect(yuan(78_800_000)).toBe("¥788,000.00");
   });
 
-  it("v1 无逾期行时逾期金额为 0、最长逾期天数显示破折号", async () => {
+  it("v1 版本六项数值固定，无逾期时金额为 0、天数为破折号", async () => {
     setLocation("tab=finance&plan=v1");
     installMockFetch();
     render(<App />);
 
     const expected = expectedFromRows(PLAN_INSTALLMENTS[1]);
-    expect(expected.overdue_fen).toBe(0);
+    expect(expected).toEqual({
+      total_fen: 65_000_000,
+      received_fen: 45_000_000,
+      outstanding_fen: 20_000_000,
+      overdue_fen: 0,
+      max_overdue_days: 0,
+      invoiced_fen: 25_000_000,
+    });
+    expect(await waitForSummary("summary-total_fen")).toBe("¥650,000.00");
+    expect(await waitForSummary("summary-received_fen")).toBe("¥450,000.00");
+    expect(await waitForSummary("summary-outstanding_fen")).toBe("¥200,000.00");
     expect(await waitForSummary("summary-overdue_fen")).toBe("¥0.00");
     expect(await waitForSummary("summary-max_overdue_days")).toBe("—");
-    expect(await waitForSummary("summary-total_fen")).toBe(yuan(expected.total_fen));
+    expect(await waitForSummary("summary-invoiced_fen")).toBe("¥250,000.00");
   });
 
   it("已开票为 0 时显示 ¥0.00 而不是空白", () => {
@@ -85,4 +95,3 @@ describe("AC1 汇总卡六项与 mock 数据的计算结果一致", () => {
     expect(screen.getByTestId("summary-overdue_fen").textContent).toBe("¥0.00");
   });
 });
-

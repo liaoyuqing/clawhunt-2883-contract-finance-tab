@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "shots": "node scripts/screenshots.mjs",
+    "verify:ac": "node scripts/verify-ac.mjs",
     "verify:export": "node scripts/verify-export.mjs"
   },
   "dependencies": {
@@ -32,4 +33,3 @@
     "vitest": "3.2.4"
   }
 }
-

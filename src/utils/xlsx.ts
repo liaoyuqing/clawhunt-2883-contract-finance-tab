@@ -1,6 +1,7 @@
 import * as XLSX from "xlsx";
 import type { Installment } from "../types";
 import { STATUS_META } from "../components/finance/StatusTag";
+import { INVOICE_TEXT } from "./invoiceStatus";
 import { fenToYuanNumber } from "./money";
 
 export const EXPORT_COLUMNS = [
@@ -15,11 +16,6 @@ export const EXPORT_COLUMNS = [
 ] as const;
 
 export const MAX_EXPORT_ROWS = 2000;
-
-const INVOICE_TEXT: Record<Installment["invoice_status"], string> = {
-  none: "未开票",
-  issued: "已开票",
-};
 
 export interface ExportInput {
   contractNo: string;
@@ -85,4 +81,3 @@ export function exportInstallmentsXlsx(input: ExportInput): string {
   XLSX.writeFile(workbook, fileName);
   return fileName;
 }
-

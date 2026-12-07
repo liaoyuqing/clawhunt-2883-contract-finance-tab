@@ -29,13 +29,16 @@ export function InvoiceActions({
   const [pending, setPending] = useState(false);
   const inFlight = useRef(false);
   const issued = row.invoice_status === "issued";
-  const blockedByRow = issued || row.status === "void" || row.status === "waived";
+  const invoicePending = row.invoice_status === "pending";
+  const blockedByRow = issued || invoicePending || row.status === "void" || row.status === "waived";
   const disabled = Boolean(readOnlyReason) || pending || blockedByRow;
   const title =
     readOnlyReason ??
     (issued
       ? "该期已开票"
-      : row.status === "void"
+      : invoicePending
+        ? "开票申请处理中，请勿重复提交"
+        : row.status === "void"
         ? "作废期次不可开票"
         : row.status === "waived"
           ? "减免期次无需开票"
@@ -76,4 +79,3 @@ export function InvoiceActions({
     </span>
   );
 }
-

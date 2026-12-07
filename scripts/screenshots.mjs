@@ -4,7 +4,7 @@
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 
-const BASE = process.env.BASE_URL || "http://127.0.0.1:4173";
+const BASE = process.env.BASE_URL || "http://localhost:4173";
 const CONTRACT = "3f7a1c62-8d4b-4f2e-9a51-6c0d2b7e9f13";
 const PATH = "/sales/contracts/" + CONTRACT;
 const SHOTS = "docs/screenshots";
@@ -48,6 +48,7 @@ await page.getByText("v1（历史）", { exact: true }).click();
 await page.getByText("正在查看历史版本 v1", { exact: false }).waitFor();
 await page.waitForFunction(() => document.querySelectorAll("tbody.t-table__body tr").length === 4);
 await page.screenshot({ path: SHOTS + "/02-plan-v1-history.png", fullPage: true });
+await page.locator(".finance-table").screenshot({ path: SHOTS + "/06-invoice-status-column.png" });
 
 // 3) 回到 v2，表格区域特写：逾期行底色 + 六种状态标签同屏
 await page.locator(".finance-toolbar .t-select").click();
@@ -86,4 +87,3 @@ const summary = await page.evaluate(() => {
 console.log(JSON.stringify({ exportPath, rows, summary, failures }, null, 2));
 await browser.close();
 if (failures.length) process.exitCode = 1;
-

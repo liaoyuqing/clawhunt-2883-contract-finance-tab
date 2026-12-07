@@ -135,6 +135,10 @@ body {
 .invoice-status { color: var(--text-secondary); }
 
 .invoice-status.is-issued { color: #059669; font-weight: 500; }
+.invoice-status.is-partial { color: #2563EB; }
+.invoice-status.is-pending { color: #B45309; }
+.invoice-status.is-red_flushed { color: #DC2626; font-weight: 500; }
+.invoice-status.is-voided { color: #9CA3AF; text-decoration: line-through; }
 
 .finance-due--overdue { color: var(--danger); font-size: 12px; margin-top: 2px; }
 
@@ -215,4 +219,3 @@ body {
   border: 1px solid var(--border);
   border-radius: 8px;
 }
-

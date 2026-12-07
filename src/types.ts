@@ -8,7 +8,8 @@ export type InstallmentStatus =
   | "waived"
   | "void";
 
-export type InvoiceStatus = "none" | "issued";
+/** 开票状态：申请中、部分开票、已开票、已红冲、已作废都要能在表格里区分。 */
+export type InvoiceStatus = "none" | "pending" | "partial" | "issued" | "red_flushed" | "voided";
 
 export interface PlanVersion {
   version: number;
@@ -63,4 +64,3 @@ export interface PaymentItem {
   channel: string;
   remark: string;
 }
-

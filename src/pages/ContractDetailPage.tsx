@@ -3,6 +3,7 @@ import { Alert, Button, Loading, Tabs } from "tdesign-react";
 import type { Contract, FinancePayload, Installment, PaymentItem, Role } from "../types";
 import { errorMessage, getContract, getFinance, getPayments } from "../services/contractFinance";
 import { canOperateContract, canViewContract } from "../utils/permission";
+import { resolvePlanVersion } from "../utils/planVersion";
 import { getDemoUser, subscribeDemoUser, type DemoUser } from "../mock/session";
 import { updateQuery } from "../utils/urlState";
 import { formatCny } from "../utils/money";
@@ -68,12 +69,15 @@ export function ContractDetailPage({ contractId, initialTab, initialPlan }: Prop
   const readyContract = contract.status === "ready" ? contract.data : null;
   const versions = readyContract ? readyContract.plan_versions : [];
   const currentVersion = readyContract ? readyContract.current_plan_version : null;
-  const planKnown = planVersion !== null && versions.some((plan) => plan.version === planVersion);
-  const effectivePlan = planKnown ? planVersion : currentVersion;
+  const effectivePlan = readyContract
+    ? resolvePlanVersion(versions, planVersion, readyContract.current_plan_version)
+    : null;
   const viewable = readyContract ? canViewContract(readyContract, user.id) : false;
+  // 权限判定通过之前不发起任何分期/财务请求；false 时下面的 effect 直接返回。
+  const mayReadFinance = Boolean(readyContract && viewable && effectivePlan !== null && tab === "finance");
 
   useEffect(() => {
-    if (!readyContract || !viewable || effectivePlan === null || tab !== "finance") return;
+    if (!mayReadFinance || effectivePlan === null) return;
     const seq = ++requestSeq.current;
     setFinance({ status: "loading" });
     getFinance(contractId, effectivePlan)
@@ -83,7 +87,16 @@ export function ContractDetailPage({ contractId, initialTab, initialPlan }: Prop
       .catch((error) => {
         if (seq === requestSeq.current) setFinance({ status: "error", message: errorMessage(error) });
       });
-  }, [contractId, readyContract, viewable, effectivePlan, tab, reloadToken]);
+  }, [contractId, mayReadFinance, effectivePlan, reloadToken]);
+
+  // 无权限时不仅不渲染，还要把此前可能加载过的财务数据从内存里清掉，避免账号切换后残留。
+  useEffect(() => {
+    if (!readyContract || viewable) return;
+    requestSeq.current += 1;
+    setFinance({ status: "loading" });
+    setPayments(null);
+    setPaymentsError(null);
+  }, [readyContract, viewable]);
 
   const handlePlanChange = useCallback((version: number) => {
     setPlanVersion(version);
@@ -324,4 +337,3 @@ function PaymentsPanel({
     </section>
   );
 }
-

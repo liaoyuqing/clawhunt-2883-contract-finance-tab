@@ -43,7 +43,7 @@ const PLAN_V1: Installment[] = [
     received_fen: 15_000_000,
     invoiced_fen: 0,
     status: "settled",
-    invoice_status: "none",
+    invoice_status: "red_flushed",
     is_overdue: false,
     overdue_days: 0,
   },
@@ -58,7 +58,7 @@ const PLAN_V1: Installment[] = [
     received_fen: 5_000_000,
     invoiced_fen: 0,
     status: "partial",
-    invoice_status: "none",
+    invoice_status: "pending",
     is_overdue: false,
     overdue_days: 0,
   },
@@ -83,12 +83,12 @@ const PLAN_V1: Installment[] = [
 const PLAN_V2: Installment[] = [
   { id: "5d2f8a10-6c31-4b7e-b2a9-3e14d6c8f701", seq: 1, fee_type: "首付款", period_start: "2025-01-01", period_end: "2025-12-31", due_date: "2025-01-15", due_fen: 24_000_000, received_fen: 24_000_000, invoiced_fen: 24_000_000, status: "settled", invoice_status: "issued", is_overdue: false, overdue_days: 0 },
   { id: "5d2f8a10-6c31-4b7e-b2a9-3e14d6c8f702", seq: 2, fee_type: "季度服务费（一季度）", period_start: "2025-01-01", period_end: "2025-03-31", due_date: "2025-04-15", due_fen: 12_000_000, received_fen: 12_000_000, invoiced_fen: 12_000_000, status: "settled", invoice_status: "issued", is_overdue: false, overdue_days: 0 },
-  { id: "5d2f8a10-6c31-4b7e-b2a9-3e14d6c8f703", seq: 3, fee_type: "季度服务费（二季度）", period_start: "2025-04-01", period_end: "2025-06-30", due_date: "2025-07-15", due_fen: 12_000_000, received_fen: 6_000_000, invoiced_fen: 0, status: "partial", invoice_status: "none", is_overdue: false, overdue_days: 0 },
+  { id: "5d2f8a10-6c31-4b7e-b2a9-3e14d6c8f703", seq: 3, fee_type: "季度服务费（二季度）", period_start: "2025-04-01", period_end: "2025-06-30", due_date: "2025-07-15", due_fen: 12_000_000, received_fen: 6_000_000, invoiced_fen: 6_000_000, status: "partial", invoice_status: "partial", is_overdue: false, overdue_days: 0 },
   { id: "5d2f8a10-6c31-4b7e-b2a9-3e14d6c8f704", seq: 6, fee_type: "季度服务费（三季度）", period_start: "2025-07-01", period_end: "2025-09-30", due_date: "2025-10-15", due_fen: 12_000_000, received_fen: 0, invoiced_fen: 0, status: "overdue", invoice_status: "none", is_overdue: true, overdue_days: 53 },
   { id: "5d2f8a10-6c31-4b7e-b2a9-3e14d6c8f705", seq: 8, fee_type: "季度服务费（四季度）", period_start: "2025-10-01", period_end: "2025-12-31", due_date: "2026-01-15", due_fen: 12_000_000, received_fen: 0, invoiced_fen: 0, status: "planned", invoice_status: "none", is_overdue: false, overdue_days: 0 },
   { id: "5d2f8a10-6c31-4b7e-b2a9-3e14d6c8f706", seq: 7, fee_type: "增值服务费（活动场地）", period_start: "2025-11-01", period_end: "2025-11-30", due_date: "2025-11-30", due_fen: 4_800_000, received_fen: 0, invoiced_fen: 0, status: "overdue", invoice_status: "none", is_overdue: true, overdue_days: 7 },
   { id: "5d2f8a10-6c31-4b7e-b2a9-3e14d6c8f707", seq: 5, fee_type: "会员活动补贴（减免）", period_start: "2025-09-01", period_end: "2025-09-30", due_date: "2025-09-30", due_fen: 2_000_000, received_fen: 0, invoiced_fen: 0, status: "waived", invoice_status: "none", is_overdue: false, overdue_days: 0 },
-  { id: "5d2f8a10-6c31-4b7e-b2a9-3e14d6c8f708", seq: 4, fee_type: "临时加价项（作废）", period_start: "2025-08-01", period_end: "2025-08-31", due_date: "2025-08-31", due_fen: 3_000_000, received_fen: 0, invoiced_fen: 0, status: "void", invoice_status: "none", is_overdue: false, overdue_days: 0 },
+  { id: "5d2f8a10-6c31-4b7e-b2a9-3e14d6c8f708", seq: 4, fee_type: "临时加价项（作废）", period_start: "2025-08-01", period_end: "2025-08-31", due_date: "2025-08-31", due_fen: 3_000_000, received_fen: 0, invoiced_fen: 0, status: "void", invoice_status: "voided", is_overdue: false, overdue_days: 0 },
 ];
 
 export const PLAN_INSTALLMENTS: Record<number, Installment[]> = { 1: PLAN_V1, 2: PLAN_V2 };
@@ -143,4 +143,3 @@ export const PAYMENTS: Record<string, PaymentItem[]> = {
     { id: "pay-0003", paid_at: "2025-07-28T06:41:00Z", amount_fen: 6_000_000, channel: "银行承兑", remark: "二季度服务费部分到账" },
   ],
 };
-

@@ -5,11 +5,7 @@ import { formatCny } from "../../utils/money";
 import { overdueText, rowIsOverdue } from "../../utils/overdue";
 import { InvoiceActions } from "./InvoiceActions";
 import { StatusTag } from "./StatusTag";
-
-const INVOICE_TEXT: Record<Installment["invoice_status"], string> = {
-  none: "未开票",
-  issued: "已开票",
-};
+import { INVOICE_TEXT } from "../../utils/invoiceStatus";
 
 interface Props {
   rows: Installment[];
@@ -83,7 +79,11 @@ export function InstallmentTable({
       title: "开票状态",
       width: 110,
       cell: ({ row }) => (
-        <span className={row.invoice_status === "issued" ? "invoice-status is-issued" : "invoice-status"}>
+        <span
+          className={"invoice-status is-" + row.invoice_status}
+          data-testid="invoice-status"
+          data-invoice-status={row.invoice_status}
+        >
           {INVOICE_TEXT[row.invoice_status]}
         </span>
       ),
@@ -135,4 +135,3 @@ export function InstallmentTable({
     />
   );
 }
-
